@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Cotisations{% endblock %}
+
+{% block content %}
+    <h2>Liste des Cotisations</h2>
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Adhérent</th>
+                <th>Montant</th>
+                <th>Date de Paiement</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cotisation in cotisations %}
+                <tr>
+                    <td>{{ cotisation.id }}</td>
+                    <td>{{ cotisation.adherent }}</td>
+                    <td>{{ cotisation.montant }}</td>
+                    <td>{{ cotisation.date_paiement }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">Aucune cotisation trouvée.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'gestion:cotisation_list' %}">Liste des Cotisations</a>
+{% endblock %}

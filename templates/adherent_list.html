@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Adhérents{% endblock %}
+
+{% block content %}
+    <h2>Liste des Adhérents</h2>
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for adherent in adherents %}
+                <tr>
+                    <td>{{ adherent.id }}</td>
+                    <td>{{ adherent.nom }}</td>
+                    <td>{{ adherent.prenom }}</td>
+                    <td>{{ adherent.email }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">Aucun adhérent trouvé.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
